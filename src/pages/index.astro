@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.jsx';
+import { SectionHeading } from '../components/ui.jsx';
+import {
+  AboutIntro, ServicesOverview, WhyChooseUs, Purpose, Values, Pricing, FaqWithPhoto, ScheduleVisit,
+} from '../components/sections.jsx';
+import { business, shortFaqs } from '../data/site.js';
+
+const life = [
+  { img: '/images/home-life-1.jpg', alt: 'Seniors enjoying breakfast together', title: 'A Day in the Life at Ace Senior Living', text: 'Discover the little moments, meaningful connections and everyday experiences that make life at Ace special.', href: '/life-at-ace/' },
+  { img: '/images/home-life-2.jpg', alt: 'Resident exercising with light dumbbells', title: 'Stay Active, Engaged and Connected', text: 'Explore how staying active, enjoying activities and connecting with others can make every day more fulfilling.', href: '/life-at-ace/' },
+  { img: '/images/home-life-3.jpg', alt: 'Caregiver pouring juice for a resident', title: 'Nutritious Dining for a Healthy, Happy Life', text: 'Discover the importance of balanced meals, enjoyable dining and making mealtimes a meaningful part of everyday life.', href: '/life-at-ace/#dining' },
+];
+
+---
+<BaseLayout
+  title="Ace Senior Living"
+  description="Ace Senior Living is a welcoming retirement community in Port Sydney, Ontario, near Huntsville. Independent living with personalized care, 24/7 support, chef-prepared meals and a true sense of home. Book a tour."
+>
+  <Header client:idle current="/" />
+
+  <!-- 01 Hero -->
+  <section class="relative flex min-h-[760px] items-center overflow-hidden text-white lg:min-h-[1000px]">
+    <img src="/images/home-hero.jpg" alt="Senior resident and caregiver smiling together" class="absolute inset-0 h-full w-full object-cover" fetchpriority="high" />
+    <div class="absolute inset-0 bg-gradient-to-r from-ink via-[rgba(34,34,34,0.35)] via-60% to-[rgba(34,34,34,0.08)]"></div>
+    <div class="container-site relative pb-28 pt-40 lg:pb-16">
+      <div class="flex max-w-[800px] flex-col gap-[30px]">
+        <p class="t-label text-[#a9c2ab]">Welcome to Ace Senior Living</p>
+        <h1 class="t-hero">A Place To Feel<br />Truly At Home</h1>
+        <p class="t-body max-w-[750px]">A welcoming place where seniors can enjoy comfort, compassionate care and meaningful connections. Every day is an opportunity to feel valued, supported and at home.</p>
+        <div class="flex flex-wrap items-center gap-[30px]">
+          <a href="/contact/#tour" class="btn-sage w-[214px]">Let’s Get Started&nbsp;&nbsp;→</a>
+          <div class="flex items-center gap-[30px]">
+            <div class="flex" aria-hidden="true">
+              <img src="/images/avatar-1.png" alt="" class="-mr-[9px] h-[52px] w-[52px] rounded-full border-2 border-white object-cover" />
+              <img src="/images/avatar-2.png" alt="" class="-mr-[9px] h-[52px] w-[52px] rounded-full border-2 border-white object-cover" />
+              <img src="/images/avatar-3.png" alt="" class="h-[52px] w-[52px] rounded-full border-2 border-white object-cover" />
+            </div>
+            <div class="flex flex-col gap-1">
+              <p class="t-h5">A Welcoming Community</p>
+              <p class="t-body">Live With Comfort &amp; Purpose</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Tour bar -->
+  <section id="tour" class="container-site relative z-10 -mt-[60px] grid items-center gap-10 xl:grid-cols-[640px_1fr] xl:gap-10">
+    <div class="flex min-h-[216px] items-center bg-sage p-8 text-white md:p-11">
+      <p class="t-h3">Book A Personal Tour &amp; Discover<br class="hidden md:inline" /> Life At Ace <a href={business.phoneHref} class="whitespace-nowrap underline-offset-4 hover:underline">{business.phone}</a></p>
+    </div>
+    <form name="tour" method="POST" data-netlify="true" action="/thank-you/" class="grid gap-5 sm:grid-cols-2 xl:mt-[60px]">
+      <input type="hidden" name="form-name" value="tour" />
+      <label class="sr-only" for="tour-name">Name</label>
+      <input id="tour-name" name="name" required autocomplete="name" placeholder="Name" class="field" />
+      <label class="sr-only" for="tour-email">Email</label>
+      <input id="tour-email" name="email" type="email" required autocomplete="email" placeholder="Email" class="field" />
+      <label class="sr-only" for="tour-date">Preferred tour date</label>
+      <input id="tour-date" name="date" type="date" required class="field text-muted" />
+      <button type="submit" class="btn-sage w-full">Book Now</button>
+    </form>
+  </section>
+
+  <div class="flex flex-col gap-20 lg:gap-[120px] pt-20 lg:pt-[120px]">
+    <AboutIntro
+      paragraphs={['Every individual deserves to feel respected, comfortable and cared for. At Ace Senior Living, we create a welcoming environment where residents can enjoy meaningful connections, personalized support and a sense of belonging.']}
+      images={['/images/home-about-1.jpg', '/images/home-about-2.jpg']}
+    />
+    <div class="flex flex-col gap-20 lg:gap-[120px]">
+      <ServicesOverview variant="home" />
+    </div>
+  </div>
+
+  <div class="py-20 lg:py-[120px]"><WhyChooseUs /></div>
+  <Purpose />
+  <div class="py-20 lg:py-[120px]"><Values /></div>
+  <Pricing />
+  <div class="py-20 lg:py-[120px]"><FaqWithPhoto items={shortFaqs} /></div>
+  <ScheduleVisit eyebrow="Experience the Ace Difference" button="Book a Tour" image="/images/home-cta.jpg" />
+
+  <!-- 11 Life at Ace teasers -->
+  <section class="container-site flex flex-col gap-14 py-20 lg:py-[120px]">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <SectionHeading eyebrow="Life At Ace" lines={['Enjoy Every Day', 'To The Fullest']} className="max-w-[760px]" />
+      <a href="/life-at-ace/" class="btn-sage w-fit">Explore Life At Ace →</a>
+    </div>
+    <div class="grid gap-6 md:grid-cols-3">
+      {life.map((c) => (
+        <a href={c.href} class="group flex flex-col overflow-hidden rounded-[20px] bg-light">
+          <img src={c.img} alt={c.alt} loading="lazy" class="h-[274px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+          <div class="flex flex-col gap-5 p-[30px]">
+            <h3 class="t-h4">{c.title}</h3>
+            <p class="t-small text-muted">{c.text}</p>
+            <span class="t-label group-hover:text-sage">Read More →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

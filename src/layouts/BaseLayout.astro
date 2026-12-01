@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+import Footer from '../components/Footer.jsx';
+import { business } from '../data/site.js';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const fullTitle = title === business.name ? `${business.name} | Retirement Living in Port Sydney, Ontario` : `${title} | ${business.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// Local business structured data for Google
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  additionalType: 'https://schema.org/AssistedLiving',
+  name: business.name,
+  description: 'A welcoming retirement community in Port Sydney, Ontario offering independent living with personalized, professional support available 24/7.',
+  url: Astro.site?.toString(),
+  telephone: business.phone,
+  email: business.email,
+  image: new URL('/images/hero.png', Astro.site).toString(),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: business.street,
+    addressLocality: business.city,
+    addressRegion: business.region,
+    postalCode: business.postal,
+    addressCountry: business.country,
+  },
+  areaServed: ['Port Sydney', 'Huntsville', 'Muskoka'],
+};
+---
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/images/hero.png', Astro.site)} />
+    <meta name="theme-color" content="#536b55" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-ink">Skip to content</a>
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.jsx';
+import { PageBanner, FaqAccordion, ScheduleVisit } from '../components/sections.jsx';
+import { SectionHeading } from '../components/ui.jsx';
+import { faqs } from '../data/site.js';
+
+const lifestyle = ['Daily recreational activities', 'Fitness and wellness classes', 'Arts and crafts programs', 'Card and game clubs', 'Community events', 'Seasonal celebrations'];
+const amenities = [
+  { title: 'Community & Lifestyle', items: ['A welcoming environment that encourages connection and belonging', 'Opportunities to participate in daily activities', 'Social experiences that bring residents together', 'Health and wellness activities', 'Nutritious dining and everyday enjoyment', 'Private and shared living options'] },
+  { title: 'Personalized Care & Support', items: ["Individualized care plans based on each resident's needs", 'Personalized assistance and daily support', "Compassionate care that respects each resident's dignity", 'Support that encourages independence and confidence', '24/7 personalized support', 'A safe and supportive living environment'] },
+];
+---
+<BaseLayout
+  title="Life At Ace"
+  description="Daily activities, fitness classes, chef-prepared dining, gardens and included services. See what everyday life looks like at Ace Senior Living in Port Sydney, Ontario."
+>
+  <Header client:idle current="/life-at-ace/" />
+  <PageBanner title="Life At Ace Senior Living" crumb="Life At Ace" />
+
+  <!-- Enjoy every day -->
+  <section class="container-site grid gap-12 py-20 lg:py-[120px] lg:grid-cols-2 lg:gap-[50px]">
+    <img src="/images/life-enjoy.jpg" alt="Senior woman and her granddaughter at home" loading="lazy" class="h-[420px] w-full rounded-[20px] object-cover sm:h-[610px]" />
+    <div class="flex flex-col gap-7">
+      <SectionHeading eyebrow="Life At Ace" lines={['Enjoy Every Day', 'To The Fullest']} />
+      <p class="font-sans text-[18px] leading-[25px] text-muted">Retirement is an opportunity to focus on what you enjoy most. Whether you prefer an active social calendar or a quieter pace, our community offers countless ways to stay engaged and connected.</p>
+      <h3 class="font-serif text-[26px] font-bold leading-[36px]">A Lifestyle Designed Around You</h3>
+      <ul class="flex flex-col font-sans text-[18px] leading-[25px] text-muted">
+        {lifestyle.map((l) => <li>{l}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Dining -->
+  <section id="dining" class="bg-cream py-[80px] lg:py-[100px]">
+    <div class="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-[50px]">
+      <div class="flex flex-col gap-7">
+        <SectionHeading eyebrow="Dining" lines={['Good Food, Great Company,', 'Every Day']} />
+        <p class="font-sans text-[18px] leading-[25px] text-muted">Mealtimes at Ace Senior Living are about more than just food. They’re an opportunity to connect, share conversations and enjoy the little moments that make each day special.</p>
+        <p class="font-sans text-[18px] leading-[25px] text-muted">Our dining experience brings together delicious meals, familiar favourites and a welcoming atmosphere where everyone can feel at home.</p>
+        <p class="t-label text-sage">Three freshly prepared meals daily, with snacks and refreshments throughout the day.</p>
+      </div>
+      <img src="/images/life-dining.jpg" alt="Residents enjoying a meal together" loading="lazy" class="h-[380px] w-full rounded-[20px] object-cover sm:h-[520px]" />
+    </div>
+  </section>
+
+  <!-- Amenities -->
+  <section class="container-site flex flex-col gap-14 py-20 lg:py-[120px]">
+    <div class="flex flex-col items-center gap-5 text-center">
+      <SectionHeading align="center" eyebrow="Amenities" lines={['A Welcoming Community With', 'Care That Feels Like Home']} />
+      <p class="max-w-[1000px] font-sans text-[18px] leading-[25px] text-muted">At Ace Senior Living, residents can enjoy a comfortable living environment, personalized support and opportunities to stay active and connected. Every part of the experience is centred on care, comfort and quality of life.</p>
+    </div>
+    <div class="grid gap-6 lg:grid-cols-2">
+      {amenities.map((a) => (
+        <div class="flex flex-col gap-[22px] rounded-[24px] bg-cream px-9 py-10">
+          <h3 class="font-serif text-[26px] font-bold leading-[36px]">{a.title}</h3>
+          <ul class="flex flex-col gap-[22px]">
+            {a.items.map((it) => <li class="font-sans text-[18px] leading-[25px] text-muted"><span class="text-sage" aria-hidden="true">✓</span>&nbsp;&nbsp;{it}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section class="container-site flex flex-col gap-[18px] pb-20 lg:pb-[120px]">
+    <SectionHeading eyebrow="FAQs" lines={['Helpful Answers For', 'Your Next Chapter']} />
+    <FaqAccordion items={faqs} className="mt-2" />
+  </section>
+
+  <ScheduleVisit />
+</BaseLayout>

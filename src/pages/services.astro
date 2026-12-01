@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.jsx';
+import { PageBanner, ServiceCard, ScheduleVisit, FaqWithPhoto } from '../components/sections.jsx';
+import { services, servicesBottomLine, shortFaqs } from '../data/site.js';
+---
+<BaseLayout
+  title="Services & Care"
+  description="Personal care, 24/7 support, medication support, wellness checks, health and wellness programs and daily dining at Ace Senior Living in Port Sydney, Ontario."
+>
+  <Header client:idle current="/services/" />
+  <PageBanner title="Services & Care" crumb="Services & Care" />
+
+  <section class="container-site py-20 lg:py-[120px]">
+    <h2 class="sr-only">Our care services</h2>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((s) => <ServiceCard service={s} variant="large" />)}
+    </div>
+    <p class="mx-auto mt-14 w-full max-w-[720px] rounded-full bg-cream p-4 text-center t-small text-ink">{servicesBottomLine}</p>
+  </section>
+
+  <ScheduleVisit lines={['Personalized Support For', 'Every Stage Of Retirement']} />
+  <div class="py-20 lg:py-[120px]"><FaqWithPhoto items={shortFaqs} /></div>
+</BaseLayout>

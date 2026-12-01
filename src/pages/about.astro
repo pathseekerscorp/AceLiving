@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.jsx';
+import { PageBanner, AboutIntro, ServicesOverview, WhyChooseUs, Purpose, Values } from '../components/sections.jsx';
+---
+<BaseLayout
+  title="About Us"
+  description="Learn about Ace Senior Living in Port Sydney, Ontario: our mission, vision and values, and the caring team that helps every resident feel truly at home."
+>
+  <Header client:idle current="/about/" />
+  <PageBanner title="About Us" crumb="About Us" />
+  <div class="py-20 lg:py-[120px]">
+    <AboutIntro
+      headingAs="h2"
+      paragraphs={[
+        'At Ace Senior Living, our vision is built on a simple belief: every senior deserves a place where they feel comfortable, respected and truly at home.',
+        "We believe that quality senior living is about more than care. It's about creating meaningful connections, supporting independence and making every resident feel valued.",
+      ]}
+      images={['/images/about-page-1.jpg', '/images/about-page-2.jpg']}
+      statNote="Professional care and assistance available around the clock."
+      highlights={[
+        { t: 'Personalized Support', d: 'Care and attention tailored to individual needs and preferences.' },
+        { t: 'Independent Living', d: 'Encouraging comfort, confidence and independence every day.' },
+      ]}
+    />
+  </div>
+  <ServicesOverview variant="compact" />
+  <div class="py-20 lg:py-[120px]"><WhyChooseUs /></div>
+  <Purpose />
+  <div class="py-20 lg:py-[120px]"><Values /></div>
+</BaseLayout>

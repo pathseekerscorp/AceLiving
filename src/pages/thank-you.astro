@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.jsx';
+import { PageBanner } from '../components/sections.jsx';
+import { business } from '../data/site.js';
+---
+<BaseLayout title="Thank You" description="Thanks for contacting Ace Senior Living. Our team will be in touch shortly.">
+  <Header client:idle current="" />
+  <PageBanner title="Thank You" crumb="Thank You" />
+  <section class="container-site flex flex-col items-center gap-6 py-20 lg:py-[120px] text-center">
+    <h2 class="t-h2">We’ve Received Your Message</h2>
+    <p class="t-body max-w-[640px] text-muted">A member of our care team will be in touch shortly. If you’d like to speak with someone right away, call us at <a class="font-semibold text-sage" href={business.phoneHref}>{business.phone}</a>.</p>
+    <a href="/" class="btn-sage">Back To Homepage</a>
+  </section>
+</BaseLayout>

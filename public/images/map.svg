@@ -1,0 +1,53 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1280" height="420" viewBox="0 0 1280 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame" clip-path="url(#clip0_0_15)">
+<g id="Group">
+<path id="Vector" d="M-100 -20L60 440" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_2" d="M-40 -20L120 440" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_3" d="M20 -20L180 440" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_4" d="M80 -20L240 440" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_5" d="M140 -20L300 440" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_6" d="M200 -20L360 440" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_7" d="M260 -20L420 440" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_8" d="M320 -20L480 440" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_9" d="M380 -20L540 440" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_10" d="M440 -20L600 440" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_11" d="M500 -20L660 440" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_12" d="M560 -20L720 440" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_13" d="M620 -20L780 440" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_14" d="M680 -20L840 440" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_15" d="M740 -20L900 440" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_16" d="M800 -20L960 440" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_17" d="M860 -20L1020 440" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_18" d="M920 -20L1080 440" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_19" d="M980 -20L1140 440" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_20" d="M1040 -20L1200 440" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_21" d="M1100 -20L1260 440" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_22" d="M1160 -20L1320 440" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_23" d="M1220 -20L1380 440" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_24" d="M1280 -20L1440 440" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_25" d="M0 -20L1280 -180" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_26" d="M0 25L1280 -135" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_27" d="M0 70L1280 -90" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_28" d="M0 115L1280 -45" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_29" d="M0 160L1280 0" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_30" d="M0 205L1280 45" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_31" d="M0 250L1280 90" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_32" d="M0 295L1280 135" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_33" d="M0 340L1280 180" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_34" d="M0 385L1280 225" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_35" d="M0 430L1280 270" stroke-width="3" stroke="#C8CDC5"/>
+<path id="Vector_36" d="M0 475L1280 315" stroke-width="3" stroke="#C8CDC5"/>
+</g>
+<g id="Group_2">
+<path id="Vector_37" d="M-20 360L680 120L1300 80" stroke-width="12" stroke="white"/>
+<path id="Vector_38" d="M580 -20L650 150L760 300L720 440" stroke-width="12" stroke="white"/>
+<path id="Vector_39" d="M250 -20L330 200L400 440" stroke-width="12" stroke="white"/>
+</g>
+<path id="Vector_40" d="M1100 0C1030 90 1160 170 1090 240C1020 310 1150 340 1070 440" stroke-width="20" stroke="#BED4CF"/>
+</g>
+<defs>
+<clipPath id="clip0_0_15">
+<rect width="1280" height="420" fill="white"/>
+</clipPath>
+</defs>
+</svg>
