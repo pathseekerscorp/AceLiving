@@ -19,29 +19,29 @@ CONT_P="https://www.figma.com/api/mcp/asset/045be2f6-f931-4465-b4fa-fda02077aa87
 get() { echo "  $2"; curl -fsSL -o "$2" "$1"; }
 
 echo "Downloading photos..."
-get "$HOME_P/15cf9.png" hero.png
-get "$HOME_P/8266b.png" avatar-1.png
-get "$HOME_P/384e2.png" avatar-2.png
-get "$HOME_P/80f4d.png" avatar-3.png
-get "$HOME_P/61863.png" about-1.png
-get "$HOME_P/1a33f.png" about-2.png
-get "$HOME_P/c14ee.png" care-team.png
-get "$HOME_P/c7f90.png" care-1.png
-get "$HOME_P/78c00.png" care-2.png
-get "$HOME_P/39d1c.png" care-3.png
-get "$HOME_P/1b49d.png" care-4.png
+get "$HOME_P/15cf9.png" hero.png && magick hero.png -resize "1600x1600>" -strip -quality 80 hero.jpg && rm hero.png
+get "$HOME_P/8266b.png" avatar-1.png && magick avatar-1.png -resize "1600x1600>" -strip -quality 80 avatar-1.jpg && rm avatar-1.png
+get "$HOME_P/384e2.png" avatar-2.png && magick avatar-2.png -resize "1600x1600>" -strip -quality 80 avatar-2.jpg && rm avatar-2.png
+get "$HOME_P/80f4d.png" avatar-3.png && magick avatar-3.png -resize "1600x1600>" -strip -quality 80 avatar-3.jpg && rm avatar-3.png
+get "$HOME_P/61863.png" about-1.png && magick about-1.png -resize "1600x1600>" -strip -quality 80 about-1.jpg && rm about-1.png
+get "$HOME_P/1a33f.png" about-2.png && magick about-2.png -resize "1600x1600>" -strip -quality 80 about-2.jpg && rm about-2.png
+get "$HOME_P/c14ee.png" care-team.png && magick care-team.png -resize "1600x1600>" -strip -quality 80 care-team.jpg && rm care-team.png
+get "$HOME_P/c7f90.png" care-1.png && magick care-1.png -resize "1600x1600>" -strip -quality 80 care-1.jpg && rm care-1.png
+get "$HOME_P/78c00.png" care-2.png && magick care-2.png -resize "1600x1600>" -strip -quality 80 care-2.jpg && rm care-2.png
+get "$HOME_P/39d1c.png" care-3.png && magick care-3.png -resize "1600x1600>" -strip -quality 80 care-3.jpg && rm care-3.png
+get "$HOME_P/1b49d.png" care-4.png && magick care-4.png -resize "1600x1600>" -strip -quality 80 care-4.jpg && rm care-4.png
 get "$HOME_P/643ac.png" icon-care-1.png
 get "$HOME_P/1eb01.png" icon-care-2.png
 get "$HOME_P/7b8ed.png" icon-care-3.png
 get "$HOME_P/b2a32.png" icon-care-4.png
-get "$HOME_P/9b425.png" why.png
-get "$HOME_P/73f09.png" values-1.png
-get "$HOME_P/daf26.png" values-2.png
-get "$HOME_P/3ef6e.png" pricing.png
-get "$HOME_P/0715e.png" faq.png
-get "$HOME_P/cbfcb.png" life-1.png
-get "$HOME_P/76707.png" life-2.png
-get "$HOME_P/100a0.png" life-3.png
+get "$HOME_P/9b425.png" why.png && magick why.png -resize "1600x1600>" -strip -quality 80 why.jpg && rm why.png
+get "$HOME_P/73f09.png" values-1.png && magick values-1.png -resize "1600x1600>" -strip -quality 80 values-1.jpg && rm values-1.png
+get "$HOME_P/daf26.png" values-2.png && magick values-2.png -resize "1600x1600>" -strip -quality 80 values-2.jpg && rm values-2.png
+get "$HOME_P/3ef6e.png" pricing.png && magick pricing.png -resize "1600x1600>" -strip -quality 80 pricing.jpg && rm pricing.png
+get "$HOME_P/0715e.png" faq.png && magick faq.png -resize "1600x1600>" -strip -quality 80 faq.jpg && rm faq.png
+get "$HOME_P/cbfcb.png" life-1.png && magick life-1.png -resize "1600x1600>" -strip -quality 80 life-1.jpg && rm life-1.png
+get "$HOME_P/76707.png" life-2.png && magick life-2.png -resize "1600x1600>" -strip -quality 80 life-2.jpg && rm life-2.png
+get "$HOME_P/100a0.png" life-3.png && magick life-3.png -resize "1600x1600>" -strip -quality 80 life-3.jpg && rm life-3.png
 
 echo "Downloading icons..."
 get "$ABOUT_P/03c6d.svg" svc-1.svg

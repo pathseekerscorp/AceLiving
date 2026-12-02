@@ -15,11 +15,11 @@ const care = [
   { label: 'Contact Us', href: '/contact/' },
 ];
 const gallery = [
-  { src: '/images/care-1.png', alt: 'Caregiver supporting a resident' },
-  { src: '/images/care-2.png', alt: 'Staff member with a resident' },
-  { src: '/images/life-1.png', alt: 'Residents enjoying an activity' },
-  { src: '/images/life-3.png', alt: 'Residents sharing a meal' },
-  { src: '/images/life-2.png', alt: 'Residents staying active' },
+  { src: '/images/care-1.jpg', alt: 'Caregiver supporting a resident' },
+  { src: '/images/care-2.jpg', alt: 'Staff member with a resident' },
+  { src: '/images/life-1.jpg', alt: 'Residents enjoying an activity' },
+  { src: '/images/life-3.jpg', alt: 'Residents sharing a meal' },
+  { src: '/images/life-2.jpg', alt: 'Residents staying active' },
 ];
 
 export default function Footer() {

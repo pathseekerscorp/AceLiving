@@ -7,7 +7,7 @@ import { services, servicesBottomLine } from '../data/site.js';
 export function PageBanner({ title, crumb }) {
   return (
     <section className="relative flex h-[336px] items-end justify-center overflow-hidden pb-[87px] text-white">
-      <img src="/images/hero.png" alt="" className="absolute inset-0 h-full w-full object-cover" fetchpriority="high" />
+      <img src="/images/hero.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" fetchpriority="high" />
       <div className="absolute inset-0 bg-gradient-to-b from-[rgba(20,33,23,0.82)] to-[rgba(83,107,85,0.87)]" />
       <div className="relative flex flex-col items-center gap-[22px] px-5 text-center">
         <h1 className="t-h1">{title}</h1>
@@ -115,7 +115,7 @@ export function ServicesOverview({ variant = 'home' }) {
 export function WhyChooseUs() {
   return (
     <section id="why" className="container-site grid gap-12 lg:grid-cols-2 lg:gap-[50px]">
-      <Photo src="/images/why.png" alt="Resident and caregiver smiling together with flowers" className="h-[420px] w-full sm:h-[560px] lg:h-[700px]" />
+      <Photo src="/images/why.jpg" alt="Resident and caregiver smiling together with flowers" className="h-[420px] w-full sm:h-[560px] lg:h-[700px]" />
       <div className="flex flex-col gap-7">
         <SectionHeading eyebrow="Why Choose Us" lines={['Compassionate Care,', 'Meaningful Connections']} />
         <p className="t-body text-muted">Inspired by Huntsville’s beauty and community, we bring personalized care, meaningful relationships, and quality living together.</p>
@@ -150,8 +150,8 @@ export function WhyChooseUs() {
 /* ---------- Our purpose: mission + vision cards ---------- */
 export function Purpose() {
   const cards = [
-    { title: 'Our Mission', sub: 'Care With Compassion', img: '/images/avatar-3.png', text: 'We are committed to delivering exceptional care that enriches the lives of seniors. Through compassionate support, personalized attention, and outstanding service, we create a welcoming community where every resident feels valued, respected, and at home.' },
-    { title: 'Our Vision', sub: 'A True Sense Of Home', img: '/images/avatar-2.png', text: 'Inspired by Huntsville’s natural beauty and close-knit community, we created a welcoming retirement residence that supports independence and offers professional care when needed. We help residents live confidently, comfortably, and with purpose every day.' },
+    { title: 'Our Mission', sub: 'Care With Compassion', img: '/images/avatar-3.jpg', text: 'We are committed to delivering exceptional care that enriches the lives of seniors. Through compassionate support, personalized attention, and outstanding service, we create a welcoming community where every resident feels valued, respected, and at home.' },
+    { title: 'Our Vision', sub: 'A True Sense Of Home', img: '/images/avatar-2.jpg', text: 'Inspired by Huntsville’s natural beauty and close-knit community, we created a welcoming retirement residence that supports independence and offers professional care when needed. We help residents live confidently, comfortably, and with purpose every day.' },
   ];
   return (
     <section className="bg-sage py-[100px] lg:py-[120px]">
@@ -298,7 +298,7 @@ export function ScheduleVisit({
   lines = ['Discover A Welcoming', 'Place To Call Home'],
   eyebrow = 'Welcome to Ace Senior Living',
   button = 'Schedule A Visit',
-  image = '/images/care-2.png',
+  image = '/images/care-2.jpg',
 }) {
   return (
     <section className="relative overflow-hidden py-20 lg:py-[120px]">
