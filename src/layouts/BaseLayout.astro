@@ -10,6 +10,8 @@ interface Props {
 const { title, description } = Astro.props;
 const fullTitle = title === business.name ? `${business.name} | Retirement Living in Port Sydney, Ontario` : `${title} | ${business.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// Keep test/dev copies of the site out of Google
+const noindex = Astro.site?.hostname.startsWith('dev.');
 
 // Local business structured data for Google
 const schema = {
@@ -40,6 +42,7 @@ const schema = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
