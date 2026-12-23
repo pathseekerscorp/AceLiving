@@ -1,13 +1,16 @@
 ---
 import '../styles/global.css';
 import Footer from '../components/Footer.jsx';
+import FooterCompact from '../components/FooterCompact.jsx';
 import { business } from '../data/site.js';
 
 interface Props {
   title: string;
   description: string;
+  /** 'full' (default) or 'compact' (Home in Muskoka page) */
+  footer?: 'full' | 'compact';
 }
-const { title, description } = Astro.props;
+const { title, description, footer = 'full' } = Astro.props;
 const fullTitle = title === business.name ? `${business.name} | Retirement Living in Port Sydney, Ontario` : `${title} | ${business.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Keep test/dev copies of the site out of Google
@@ -51,7 +54,7 @@ const schema = {
     <meta property="og:image" content={new URL('/images/hero.jpg', Astro.site)} />
     <meta name="theme-color" content="#536b55" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
   <body>
@@ -59,6 +62,6 @@ const schema = {
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    {footer === 'compact' ? <FooterCompact /> : <Footer />}
   </body>
 </html>

@@ -3,6 +3,6 @@ export function GET({ site }) {
   const isDev = site?.hostname.startsWith('dev.');
   const body = isDev
     ? 'User-agent: *\nDisallow: /\n'
-    : `User-agent: *\nAllow: /\n\nSitemap: ${new URL('/sitemap-index.xml', site)}\n`;
+    : `User-agent: *\nAllow: /\n\nSitemap: ${new URL('/sitemap.xml', site)}\n`;
   return new Response(body, { headers: { 'Content-Type': 'text/plain' } });
 }

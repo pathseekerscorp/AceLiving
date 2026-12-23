@@ -1,0 +1,249 @@
+---
+// Home in Muskoka (Location > Home in Muskoka) — built from "Ace Senior Living | Explore Ace" desktop + mobile mockups (Dec 2026).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.jsx';
+import {
+  SectionIntro, XButton, RefPhoto, PendingPhoto, CheckList, XFaq,
+} from '../../components/explore.jsx';
+import { business } from '../../data/site.js';
+
+const sectionNav = [
+  { label: 'Overview', href: '#overview' },
+  { label: 'Suites & Pricing', href: '#suites' },
+  { label: 'Care & Support', href: '#care' },
+  { label: 'Amenities', href: '#amenities' },
+  { label: 'Dining', href: '#dining' },
+  { label: 'Life at Ace', href: '#life' },
+];
+
+const highlights = [
+  { t: 'Personalized support', d: 'Care shaped around individual needs and preferences.' },
+  { t: '24-hour professional support', d: 'Attentive assistance when you need it.' },
+  { t: 'Independence & dignity', d: 'Live comfortably, confidently and at your own pace.' },
+];
+
+const suites = [
+  { name: 'Private suites', photo: 'Private suite', sub: 'Private comfort and personalized support.', cta: 'Enquire About Private Suites',
+    items: ['Housekeeping & laundry', '24/7 professional staff', 'Three meals & daily snacks', 'Wellness programs'] },
+  { name: 'Shared suites', photo: 'Shared suite', sub: 'Comfortable living and a sense of community.', cta: 'Enquire About Shared Suites',
+    items: ['Housekeeping & laundry', 'Emergency response systems', 'Social & recreation programs', 'Building maintenance'] },
+];
+
+const care = [
+  { t: 'Personal care', d: 'Support with daily routines, grooming and personal hygiene.' },
+  { t: '24/7 care', d: 'Attentive assistance throughout the day and night.' },
+  { t: 'Medication support', d: 'Support with medication routines and personalized needs.' },
+  { t: 'Wellness checks', d: 'Regular check-ins for comfort and well-being.' },
+  { t: 'Health & wellness', d: 'Physical activity, mental stimulation and social engagement.' },
+  { t: 'Daily dining', d: 'Three chef-prepared meals daily, plus snacks and refreshments.' },
+];
+
+const amenities = [
+  { title: 'Community & lifestyle', items: ['Daily recreational activities', 'Fitness and wellness classes', 'Arts and crafts programs', 'Card and game clubs', 'Community events and seasonal celebrations', 'Private and shared living options'] },
+  { title: 'Personalized care & support', items: ['Individualized care plans', 'Personalized assistance and daily support', '24/7 personalized support', 'Health and wellness activities', 'Nutritious dining', 'A supportive living environment'] },
+];
+
+const life = [
+  { t: 'Stay active', d: 'Fitness and wellness activities.', img: '/images/life-2.jpg', alt: 'Residents doing a stretching class with a caregiver' },
+  { t: 'Stay connected', d: 'Community events and seasonal celebrations.', img: '/images/faq.jpg', alt: 'Resident smiling with a caregiver in a common room' },
+  { t: 'Enjoy your interests', d: 'Arts, crafts, cards and games.', img: '/images/life-1.jpg', alt: 'Residents knitting together with a caregiver' },
+];
+
+// Only the first answer appears in the mockup; the rest come from the approved Life at Ace FAQ copy.
+const faqs = [
+  { q: 'What living options are available?', a: 'Ace offers private and shared suite options. Contact our team for availability and details.' },
+  { q: 'What types of care and support are available?', a: 'Personal care, 24/7 support, medication support, wellness checks and health and wellness programs, all shaped around each resident’s needs.' },
+  { q: 'Is support available around the clock?', a: 'Yes. Professional staff are available 24/7 to provide support and assistance whenever needed.' },
+  { q: 'Are meals provided?', a: 'Yes. Residents enjoy three chef-prepared meals daily along with snacks and refreshments.' },
+  { q: 'How can I arrange a tour or learn about pricing?', a: `Call us at ${business.phone}, email ${business.email}, or use the form below to request a personal tour. Our team will share current availability and pricing.` },
+];
+
+const label = 'mb-2 block font-sans text-[13px] font-semibold text-ink';
+---
+<BaseLayout
+  title="Home in Muskoka"
+  footer="compact"
+  description="Ace Senior Living in Port Sydney, Muskoka: private and shared suites, 24/7 personalized care, amenities, chef-prepared dining and everyday life. Book a personal tour."
+>
+  <Header client:idle theme="light" current="/locations/muskoka/" />
+
+  <!-- Hero -->
+  <section id="overview" class="scroll-mt-16 bg-cream lg:grid lg:min-h-[530px] lg:grid-cols-2">
+    <div class="container-x flex flex-col justify-center gap-6 py-10 md:py-16 lg:mx-0 lg:ml-auto lg:max-w-[683px] lg:py-20 lg:pl-8 lg:pr-12 xl:pl-[133px]">
+      <p class="x-eyebrow">Retirement Living · Port Sydney, Muskoka</p>
+      <h1 class="x-h1">A place to feel truly at&nbsp;home.</h1>
+      <p class="x-body max-w-[440px] md:text-[19px] md:leading-[30px]">Find comfort, compassionate care and meaningful connections at Ace Senior Living. Discover a community where every day is yours to enjoy.</p>
+      <div class="pt-2">
+        <XButton href="#tour">Book a Personal Tour</XButton>
+      </div>
+    </div>
+    <RefPhoto src="/images/hero.jpg" alt="Smiling senior woman holding tulips, hugged by her daughter" rounded="rounded-none" eager className="h-[300px] sm:h-[420px] lg:h-auto" />
+  </section>
+
+  <!-- Section nav (sticky) -->
+  <nav aria-label="On this page" class="sticky top-0 z-20 bg-sage">
+    <ul class="container-x flex flex-wrap gap-x-6 gap-y-2 py-4 font-sans text-[13px] text-white sm:text-[15px] lg:justify-between lg:py-[18px]">
+      {sectionNav.map((s) => <li><a href={s.href} class="hover:underline underline-offset-4">{s.label}</a></li>)}
+    </ul>
+  </nav>
+
+  <!-- Welcome -->
+  <section class="container-x py-12 md:py-[84px]">
+    <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-[50px]">
+      <RefPhoto src="/images/about-1.jpg" alt="Senior woman walking arm in arm with her daughter" className="h-[230px] sm:h-[310px]" />
+      <div class="flex flex-col gap-5">
+        <p class="x-eyebrow">Welcome to Ace</p>
+        <h2 class="x-h2">Every senior deserves a place to call home.</h2>
+        <p class="x-body">In the welcoming community of Port Sydney, Ace brings personalized care, meaningful relationships and everyday independence together. We believe quality senior living is about feeling respected, valued and supported.</p>
+        <div class="pt-2"><XButton href="#tour">Come Visit Us</XButton></div>
+      </div>
+    </div>
+    <ul class="mt-10 grid gap-4 md:mt-12 md:grid-cols-3">
+      {highlights.map((h) => (
+        <li class="border-t-2 border-sage bg-cream px-5 py-5 md:px-[22px] md:py-6">
+          <h3 class="font-sans text-[18px] font-semibold leading-[26px] text-ink">{h.t}</h3>
+          <p class="mt-2 font-sans text-[15px] leading-[24px] text-body">{h.d}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Suites & pricing -->
+  <section id="suites" class="scroll-mt-16 bg-cream py-12 md:py-[84px]">
+    <div class="container-x">
+      <SectionIntro eyebrow="Your living space" title="Suites & pricing" text="Explore private and shared living options. Get in touch for current availability and pricing." />
+      <div class="mt-9 grid gap-6 lg:grid-cols-2">
+        {suites.map((s) => (
+          <article class="flex flex-col rounded-xl border border-border bg-white p-5 md:p-[25px]">
+            <PendingPhoto label={s.photo} className="h-[130px] md:h-[155px]" />
+            <h3 class="mt-6 font-serif text-[26px] leading-[34px] text-ink md:text-[30px] md:leading-[38px]">{s.name}</h3>
+            <p class="mt-2 x-body">{s.sub}</p>
+            <div class="mt-4"><CheckList items={s.items} /></div>
+            <p class="mt-6 font-sans text-[17px] font-semibold text-ink">Contact us for pricing</p>
+            <div class="mt-4"><XButton href="#tour" className="text-[15px] md:text-[16px]">{s.cta}</XButton></div>
+          </article>
+        ))}
+      </div>
+      <p class="mt-7 font-sans text-[13px] leading-[20px] text-body">Suite photographs, floor plans, availability and pricing to be confirmed by Ace. Ask our team about the details of each living option.</p>
+    </div>
+  </section>
+
+  <!-- Care -->
+  <section id="care" class="scroll-mt-16 container-x py-12 md:py-[80px]">
+    <SectionIntro eyebrow="Services & care" title="Personalized support for every stage." text="Thoughtful care designed around each resident’s needs, comfort and everyday well-being." />
+    <ul class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-[18px]">
+      {care.map((c) => (
+        <li class="rounded-xl border border-border bg-white px-6 pb-9 pt-6">
+          <h3 class="x-h3 md:text-[22px] md:leading-[30px]">{c.t}</h3>
+          <p class="mt-2 font-sans text-[16px] leading-[25px] text-body">{c.d}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Amenities -->
+  <section id="amenities" class="scroll-mt-16 bg-cream py-12 md:py-[84px]">
+    <div class="container-x">
+      <SectionIntro eyebrow="Everyday comfort" title="Services & amenities" text="A supportive environment with opportunities to stay active, connected and comfortable." />
+      <div class="mt-9 grid gap-6 lg:grid-cols-2">
+        {amenities.map((a) => (
+          <div class="rounded-xl bg-white px-5 pb-12 pt-8 md:px-7">
+            <h3 class="x-h3 mb-4">{a.title}</h3>
+            <CheckList items={a.items} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Dining -->
+  <section id="dining" class="scroll-mt-16 container-x py-12 md:py-[76px]">
+    <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-[50px]">
+      <RefPhoto src="/images/life-3.jpg" alt="Caregiver sharing a meal and a laugh with a senior man" className="h-[230px] sm:h-[310px]" />
+      <div class="flex flex-col gap-5">
+        <p class="x-eyebrow">Dining at Ace</p>
+        <h2 class="x-h2">Good food, great company.</h2>
+        <p class="x-body">Share conversations and enjoy familiar favourites in a welcoming setting. Three freshly prepared meals each day, with snacks and refreshments throughout the day.</p>
+        <div class="pt-2"><XButton href="#tour">Ask About Dining</XButton></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Life at Ace -->
+  <section id="life" class="scroll-mt-16 bg-cream py-12 md:py-[84px]">
+    <div class="container-x">
+      <SectionIntro eyebrow="Life at Ace" title="Make every day meaningful." text="Whether you prefer an active social calendar or a quieter pace, enjoy retirement your way." />
+      <ul class="mt-9 grid gap-5 md:grid-cols-3 md:gap-[18px]">
+        {life.map((l) => (
+          <li class="overflow-hidden rounded-xl border border-border bg-white">
+            <RefPhoto src={l.img} alt={l.alt} rounded="rounded-none" className="h-[190px]" />
+            <div class="px-5 pb-8 pt-6">
+              <h3 class="x-h3 md:text-[24px] md:leading-[32px]">{l.t}</h3>
+              <p class="mt-2 font-sans text-[16px] leading-[25px] text-body">{l.d}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="container-x py-12 md:py-[84px]">
+    <SectionIntro eyebrow="Photo gallery" title="Take a look around." text="Get to know the spaces that make Ace feel like home." />
+    <div class="mt-9 grid gap-4 md:grid-cols-[1.15fr_1fr_1fr]">
+      <PendingPhoto label="Residence exterior" className="h-[160px] md:h-[210px]" />
+      <PendingPhoto label="Suite interior" className="h-[160px] md:h-[210px]" />
+      <PendingPhoto label="Common areas" className="h-[160px] md:h-[210px]" />
+    </div>
+    <p class="mt-7 font-sans text-[13px] leading-[20px] text-body">Gallery placeholder: replace with approved photos of the actual Port Sydney residence before launch.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-cream py-12 md:py-[84px]">
+    <div class="container-x">
+      <SectionIntro eyebrow="Frequently asked questions" title="Clear answers for your family." />
+      <div class="mt-6"><XFaq items={faqs} /></div>
+    </div>
+  </section>
+
+  <!-- Visit + tour form -->
+  <section id="tour" class="scroll-mt-16 bg-sage py-12 md:py-[76px]">
+    <div class="container-x grid items-center gap-10 lg:grid-cols-2 lg:gap-[50px]">
+      <div class="flex flex-col gap-5 text-white">
+        <p class="x-eyebrow text-white">Visit us in Muskoka</p>
+        <h2 class="x-h2 text-white">Find your place to call home.</h2>
+        <p class="font-sans text-[17px] leading-[26px]">Meet the team, explore the residence and learn more about your next chapter.</p>
+        <address class="not-italic font-sans text-[17px] leading-[27px]">
+          <strong class="font-semibold">{business.name}</strong><br />
+          {business.street}<br />
+          {business.city}, {business.region} {business.postal}
+        </address>
+        <a href={`mailto:${business.email}`} class="w-fit font-sans text-[17px] hover:underline">{business.email}</a>
+      </div>
+
+      <form name="explore-tour" method="POST" data-netlify="true" action="/thank-you/" class="rounded-xl bg-white p-5 md:p-7">
+        <input type="hidden" name="form-name" value="explore-tour" />
+        <h3 class="x-h3 mb-5">Schedule a personal tour</h3>
+        <div class="grid gap-x-3 gap-y-4 sm:grid-cols-2">
+          <div><label class={label} for="x-first">First name</label><input id="x-first" name="first_name" required autocomplete="given-name" placeholder="First name" class="x-input" /></div>
+          <div><label class={label} for="x-last">Last name</label><input id="x-last" name="last_name" autocomplete="family-name" placeholder="Last name" class="x-input" /></div>
+          <div><label class={label} for="x-email">Email</label><input id="x-email" name="email" type="email" required autocomplete="email" placeholder="Email address" class="x-input" /></div>
+          <div><label class={label} for="x-phone">Phone</label><input id="x-phone" name="phone" type="tel" autocomplete="tel" placeholder="Phone number" class="x-input" /></div>
+          <div><label class={label} for="x-date">Preferred date (optional)</label><input id="x-date" name="preferred_date" type="date" class="x-input text-muted" /></div>
+          <div>
+            <label class={label} for="x-method">Preferred contact method</label>
+            <select id="x-method" name="contact_method" class="x-input">
+              <option value="email">Email</option>
+              <option value="phone">Phone</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="mt-5 inline-flex h-14 w-full items-center justify-center gap-5 rounded-full bg-sage font-sans text-[16px] font-semibold text-white hover:bg-[#46594a]">
+          Request a Tour
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M3 15L15 3M7 3h8v8" /></svg>
+        </button>
+        <p class="mt-5 font-sans text-[12px] leading-[18px] text-body">We’ll only use your details to arrange your visit.</p>
+      </form>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,7 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
-import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 // Site address (sitemap, canonical URLs, social previews).
@@ -11,7 +10,7 @@ const SITE_URL = process.env.SITE_URL ?? 'https://dev.aceseniorliving.com';
 export default defineConfig({
   site: SITE_URL,
   output: 'static',
-  integrations: [react(), sitemap()],
+  integrations: [react()],
   vite: {
     plugins: [tailwindcss()],
   },

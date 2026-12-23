@@ -26,6 +26,10 @@ export const nav = [
   { label: 'About Us', href: '/about/' },
   { label: 'Care', href: '/services/' },
   { label: 'Life At Ace', href: '/life-at-ace/' },
+  // Dropdown: add future locations as more children
+  { label: 'Locations', children: [
+    { label: 'Home in Muskoka', href: '/locations/muskoka/' },
+  ] },
   { label: 'Contact Us', href: '/contact/' },
 ];
 

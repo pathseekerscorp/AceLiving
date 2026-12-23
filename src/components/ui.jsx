@@ -30,3 +30,12 @@ export function Divider({ className = '' }) {
 export function Photo({ src, alt, className = '', rounded = 'rounded-[20px]', loading = 'lazy' }) {
   return <img src={src} alt={alt} loading={loading} decoding="async" className={`object-cover ${rounded} ${className}`} />;
 }
+
+// Thin diagonal arrow used on Explore Ace buttons
+export function ArrowIcon({ className = '' }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" aria-hidden="true" className={`shrink-0 ${className}`}>
+      <path d="M3 15L15 3M7 3h8v8" />
+    </svg>
+  );
+}
