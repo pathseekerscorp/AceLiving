@@ -1,25 +1,11 @@
 import { business } from '../data/site.js';
 
 const explore = [
-  { label: 'About Us', href: '/about/' },
   { label: 'Our Services', href: '/services/' },
   { label: 'Pricing Plans', href: '/#pricing' },
-  { label: 'Why Choose Us', href: '/about/#why' },
   { label: 'Life At Ace', href: '/life-at-ace/' },
-];
-const care = [
-  { label: 'Personal Care', href: '/services/' },
-  { label: '24/7 Care', href: '/services/' },
-  { label: 'Medication Support', href: '/services/' },
-  { label: 'Schedule A Tour', href: '/contact/#tour' },
+  { label: 'About Us', href: '/about/' },
   { label: 'Contact Us', href: '/contact/' },
-];
-const gallery = [
-  { src: '/images/care-1.jpg', alt: 'Caregiver supporting a resident' },
-  { src: '/images/care-2.jpg', alt: 'Staff member with a resident' },
-  { src: '/images/life-1.jpg', alt: 'Residents enjoying an activity' },
-  { src: '/images/life-3.jpg', alt: 'Residents sharing a meal' },
-  { src: '/images/life-2.jpg', alt: 'Residents staying active' },
 ];
 
 export default function Footer() {
@@ -46,8 +32,8 @@ export default function Footer() {
         <hr className="h-px border-0 bg-line" />
 
         {/* Navigation */}
-        <div className="grid grid-cols-2 gap-10 md:grid-cols-4 xl:flex xl:gap-[50px]">
-          <div className="col-span-2 flex flex-col gap-6 md:col-span-4 xl:w-[480px]">
+        <div className="flex flex-col gap-10 md:flex-row md:justify-between md:gap-[50px]">
+          <div className="flex flex-col gap-6 md:w-[480px]">
             <p className="font-serif text-[20px] font-bold leading-[23px] pt-3">Ace Senior Living</p>
             <p className="t-small max-w-[400px]">
               A warm and supportive senior living community focused on comfort, care and meaningful connections. Here, every resident is valued, respected and at home.
@@ -62,15 +48,6 @@ export default function Footer() {
             </p>
           </div>
           <FooterLinks title="Explore" links={explore} />
-          <FooterLinks title="Our Care" links={care} />
-          <div className="col-span-2 flex flex-col gap-6 xl:w-[330px]">
-            <h3 className="t-h4">Gallery</h3>
-            <div className="grid w-[318px] max-w-full grid-cols-3 gap-3">
-              {gallery.map((g) => (
-                <img key={g.src} src={g.src} alt={g.alt} loading="lazy" className="h-16 w-full rounded object-cover" />
-              ))}
-            </div>
-          </div>
         </div>
 
         <hr className="h-px border-0 bg-line" />
