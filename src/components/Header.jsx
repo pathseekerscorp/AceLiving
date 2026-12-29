@@ -4,9 +4,9 @@ import { ArrowIcon } from './ui.jsx';
 
 // Site header. Hydrated on the client for the mobile menu and dropdowns.
 //   theme="dark"  (default) transparent, white text, sits over the hero / page banner
-//   theme="light" white bar with a bottom border (Home in Muskoka page)
+//   theme="light" white bar with a bottom border (Home in Muskoka, About Us); `bookHref` sets its "Book a Visit" link
 // Nav items with `children` render as a dropdown (e.g. Locations > Home in Muskoka).
-export default function Header({ current = '/', theme = 'dark', items = defaultNav }) {
+export default function Header({ current = '/', theme = 'dark', items = defaultNav, bookHref = '#tour' }) {
   const [open, setOpen] = useState(false);
   const light = theme === 'light';
   const container = light ? 'container-x' : 'container-site';
@@ -39,7 +39,7 @@ export default function Header({ current = '/', theme = 'dark', items = defaultN
 
         <div className="flex items-center gap-3">
           {light ? (
-            <a href="#tour" className="btn-sage h-11 gap-3 px-5 text-[15px] md:h-14 md:gap-5 md:px-7 md:text-[16px]">
+            <a href={bookHref} className="btn-sage h-11 gap-3 px-5 text-[15px] md:h-14 md:gap-5 md:px-7 md:text-[16px]">
               Book a Visit <ArrowIcon />
             </a>
           ) : (

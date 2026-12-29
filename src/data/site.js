@@ -22,7 +22,7 @@ export const business = {
 };
 
 export const nav = [
-  { label: 'Homepage', href: '/' },
+  { label: 'Home', href: '/' },
   { label: 'About Us', href: '/about/' },
   { label: 'Care', href: '/services/' },
   { label: 'Life At Ace', href: '/life-at-ace/' },

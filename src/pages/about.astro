@@ -1,31 +1,202 @@
 ---
+// About Us — redesign from "Ace Senior Living - New About Us Website Mockup" (Dec 2026, desktop + mobile).
+// Everything marked PENDING needs client content before launch. Set SHOW_PENDING_NOTES = false
+// to hide the yellow "Confirm info here" notes once the real content is in.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.jsx';
-import { PageBanner, AboutIntro, ServicesOverview, WhyChooseUs, Purpose, Values } from '../components/sections.jsx';
+import { PendingPhoto } from '../components/explore.jsx';
+
+const SHOW_PENDING_NOTES = true;
+const SHOW_PHOTO_LABELS = true; // "Illustrative photography" tags on stock photos
+
+// Our story. PENDING: founding year, founder/ownership, why Port Sydney, milestones.
+// Add them as extra paragraphs here; the yellow note disappears when `details` has content.
+const story = {
+  intro: 'Ace Senior Living is located in Port Sydney, Muskoka. We believe retirement should leave room for familiar routines, personal choice and companionship.',
+  details: [] as string[],
+};
+
+// Draft mission and vision, awaiting client approval.
+const mission = { title: 'Care with respect', text: 'To provide dependable support while helping each resident maintain their dignity, familiar routines and independence.' };
+const vision = { title: 'A sense of belonging', text: 'To build a welcoming retirement community where older adults are known as individuals and families feel comfortable asking questions.' };
+
+const values = [
+  { t: 'Respect the person', d: 'Each resident’s preferences and daily routines deserve attention.' },
+  { t: 'Make room for choice', d: 'Support should preserve independence whenever possible.' },
+  { t: 'Build a sense of belonging', d: 'Kindness and opportunities to get to know others help create a welcoming community.' },
+];
+
+// PENDING: team structure, names, roles, bios and approved portraits.
+// For each person: set name, role, bio, and photo ('/images/team/<name>.jpg'). Add or remove entries freely.
+const team = [
+  { name: '', role: '', bio: '', photo: '' },
+  { name: '', role: '', bio: '', photo: '' },
+];
+
+const talkThrough = ['What matters most in daily life?', 'What support would be helpful?', 'What would you like to see on a visit?'];
+
+const eyebrow = 'font-sans text-[13px] font-semibold uppercase tracking-[0.06em] text-sage md:text-[14px]';
+const h2 = 'font-serif font-normal text-[32px] leading-[40px] text-ink md:text-[46px] md:leading-[56px]';
+const lede = 'font-sans text-[17px] leading-[26px] text-body md:text-[20px] md:leading-[30px]';
+const btn = 'inline-flex h-14 items-center justify-center px-8 font-sans text-[17px] font-semibold transition-colors md:h-[56px]';
+const note = 'bg-[#f5e8d2] p-4 font-sans text-[#7a5a2e] md:p-5';
 ---
 <BaseLayout
   title="About Us"
-  description="Learn about Ace Senior Living in Port Sydney, Ontario: our mission, vision and values, and the caring team that helps every resident feel truly at home."
+  footer="simple"
+  description="Meet the people and purpose behind Ace Senior Living in Port Sydney, Muskoka: our story, mission and values. Book a personal tour."
 >
-  <Header client:idle current="/about/" />
-  <PageBanner title="About Us" crumb="About Us" />
-  <div class="py-20 lg:py-[120px]">
-    <AboutIntro
-      headingAs="h2"
-      paragraphs={[
-        'At Ace Senior Living, our vision is built on a simple belief: every senior deserves a place where they feel comfortable, respected and truly at home.',
-        "We believe that quality senior living is about more than care. It's about creating meaningful connections, supporting independence and making every resident feel valued.",
-      ]}
-      images={['/images/about-page-1.jpg', '/images/about-page-2.jpg']}
-      statNote="Professional care and assistance available around the clock."
-      highlights={[
-        { t: 'Personalized Support', d: 'Care and attention tailored to individual needs and preferences.' },
-        { t: 'Independent Living', d: 'Encouraging comfort, confidence and independence every day.' },
-      ]}
-    />
-  </div>
-  <ServicesOverview variant="compact" />
-  <div class="py-20 lg:py-[120px]"><WhyChooseUs /></div>
-  <Purpose />
-  <div class="py-20 lg:py-[120px]"><Values /></div>
+  <Header client:idle theme="light" current="/about/" bookHref="/locations/muskoka/#tour" />
+
+  <!-- 1. Hero -->
+  <section class="bg-cream lg:grid lg:min-h-[660px] lg:grid-cols-2">
+    <div class="relative h-[260px] sm:h-[380px] lg:order-2 lg:h-auto">
+      <img src="/images/about/hero.jpg" alt="Smiling senior woman walking with a cane, supported by her daughter" width="1500" height="1000" fetchpriority="high" class="absolute inset-0 h-full w-full object-cover object-[60%_30%]" />
+      {SHOW_PHOTO_LABELS && <span class="absolute bottom-2.5 left-2.5 bg-white/95 px-2 py-0.5 font-sans text-[11px] text-body">Illustrative photography</span>}
+    </div>
+    <div class="container-x flex flex-col justify-center gap-6 py-10 md:py-16 lg:mx-0 lg:ml-auto lg:max-w-[550px] lg:gap-8 lg:py-20 lg:pr-12">
+      <p class={eyebrow}>About Ace Senior Living</p>
+      <h1 class="font-serif font-normal text-[34px] leading-[42px] text-ink md:text-[52px] md:leading-[62px]">The people and purpose behind Ace</h1>
+      <p class={`${lede} lg:mt-4`}>Choosing a retirement residence starts with knowing who is behind it. Get to know what matters to us and the people who help shape life at Ace.</p>
+      {/* HIDDEN: links to the team section. Restore together with section 5.
+    <div class="pt-4 lg:pt-6">
+        <a href="#team" class={`${btn} w-full bg-sage text-white hover:bg-[#46594a] sm:w-auto`}>Meet Our Team</a>
+      </div>
+    */}
+    </div>
+  </section>
+
+  <!-- 2. Our story -->
+  <section class="container-x grid gap-8 py-14 md:py-[84px] lg:gap-12">
+    <div class="flex max-w-[760px] flex-col gap-5 md:gap-7">
+      <p class={eyebrow}>Our story</p>
+      <h2 class={h2}>Rooted in <br class="hidden md:inline" />Port Sydney</h2>
+      <p class={lede}>{story.intro}</p>
+      {story.details.map((p) => <p class={lede}>{p}</p>)}
+      {/* HIDDEN: waiting for founding details from the client.
+    {SHOW_PENDING_NOTES && story.details.length === 0 && (
+        <div class={`${note} mt-4 hidden min-h-[180px] lg:block`}>
+          <p class="text-[13px] font-semibold uppercase">Confirm info here</p>
+          <p class="mt-2 text-[17px] leading-[24px]">Founding year, founder or ownership details, why Ace was established in Port Sydney, and any important milestones.</p>
+        </div>
+      )}
+    */}
+    </div>
+    {/* HIDDEN: waiting for the property photo and founding details. When restoring, add lg:grid-cols-2 to this section and swap PendingPhoto for the real <img>.
+    <PendingPhoto label="Approved property photo" rounded="rounded-none" className="h-[180px] sm:h-[300px] lg:h-full lg:min-h-[480px]" />
+    {SHOW_PENDING_NOTES && story.details.length === 0 && (
+      <div class={`${note} -mt-4 lg:hidden`}>
+        <p class="text-[12px] font-semibold uppercase">Confirm info here</p>
+        <p class="mt-2 text-[15px] leading-[21px]">Founding year, founder or ownership, reason for establishing Ace, and key milestones.</p>
+      </div>
+    )}
+    */}
+  </section>
+
+  <!-- 3. Mission & vision -->
+  <section class="bg-cream py-14 md:py-[84px]">
+    <div class="container-x">
+      <p class={eyebrow}>Our purpose</p>
+      <h2 class={`${h2} mt-5`}>What we are working toward</h2>
+      <p class={`${lede} mt-5 max-w-[900px]`}>Our mission and vision reflect what we want retirement living at Ace to mean for residents and their families.</p>
+      <div class="mt-10 grid gap-5 md:mt-12 md:grid-cols-2 md:gap-6">
+        <article class="border-t-4 border-sage bg-white p-5 md:p-8">
+          <p class={eyebrow}>Our mission</p>
+          <h3 class="mt-4 font-serif font-normal text-[26px] leading-[34px] text-ink md:mt-6 md:text-[32px] md:leading-[40px]">{mission.title}</h3>
+          <p class="mt-4 font-sans text-[16px] leading-[25px] text-body md:mt-6 md:text-[19px] md:leading-[28px]">{mission.text}</p>
+        </article>
+        <article class="bg-forest p-5 text-white md:p-8">
+          <p class="font-sans text-[13px] font-semibold uppercase tracking-[0.06em] text-white/80 md:text-[14px]">Our vision</p>
+          <h3 class="mt-4 font-serif font-normal text-[26px] leading-[34px] md:mt-6 md:text-[32px] md:leading-[40px]">{vision.title}</h3>
+          <p class="mt-4 font-sans text-[16px] leading-[25px] md:mt-6 md:text-[19px] md:leading-[28px]">{vision.text}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Values -->
+  <section class="container-x grid gap-8 py-14 md:py-[84px] lg:grid-cols-[0.85fr_1fr] lg:gap-12">
+    <div class="relative order-2 h-[200px] sm:h-[320px] lg:order-1 lg:h-auto lg:min-h-[560px]">
+      <img src="/images/about/values.jpg" alt="Caregiver sharing tea and conversation with a senior woman" width="680" height="1000" loading="lazy" class="absolute inset-0 h-full w-full object-cover object-[50%_45%]" />
+      {SHOW_PHOTO_LABELS && <span class="absolute bottom-2.5 left-2.5 bg-white/95 px-2 py-0.5 font-sans text-[11px] text-body">Illustrative photography</span>}
+    </div>
+    <div class="order-1 lg:order-2">
+      <p class={eyebrow}>Our values</p>
+      <h2 class={`${h2} mt-5`}>What guides us</h2>
+      <p class={`${lede} mt-5`}>The way we think about care and community begins with three principles.</p>
+      <ul class="mt-8 md:mt-10">
+        {values.map((v) => (
+          <li class="border-t border-line py-4 md:py-5">
+            <h3 class="font-serif font-normal text-[22px] leading-[30px] text-ink md:text-[28px] md:leading-[36px]">{v.t}</h3>
+            <p class="mt-1.5 font-sans text-[15px] leading-[22px] text-body md:text-[18px] md:leading-[26px]">{v.d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. Team -->
+  {/* HIDDEN: waiting for team names, roles, bios and portraits. Fill the `team` array above, then uncomment.
+    <section id="team" class="scroll-mt-4 bg-cream py-14 md:py-[84px]">
+    <div class="container-x">
+      <p class={eyebrow}>Meet our team</p>
+      <h2 class={`${h2} mt-5`}>The people behind Ace</h2>
+      <p class={`${lede} mt-5`}>Get to know the people who lead Ace and help shape the experience of our residents.</p>
+      <ul class="mt-10 grid gap-4 md:mt-12 md:grid-cols-2 md:gap-6">
+        {team.map((m) => (
+          <li class="bg-white p-3 md:p-4">
+            <div class="flex gap-4">
+              {m.photo
+                ? <img src={m.photo} alt={`Portrait of ${m.name}`} loading="lazy" class="h-[120px] w-[104px] shrink-0 object-cover md:h-[195px] md:w-[190px]" />
+                : <div role="img" aria-label="Team portrait coming soon" class="flex h-[120px] w-[104px] shrink-0 items-center justify-center border border-dashed border-pending-line bg-pending px-2 text-center font-sans text-[15px] leading-[21px] text-sage md:h-[195px] md:w-[190px] md:text-[17px] md:leading-[24px]"><span>Photo<br />pending</span></div>}
+              <div class="pt-2 md:pt-4">
+                {!m.name && SHOW_PENDING_NOTES && <p class="font-sans text-[12px] font-semibold uppercase text-[#7a5a2e] md:text-[13px]">Confirm info here</p>}
+                <h3 class="mt-3 font-serif font-normal text-[24px] leading-[30px] text-ink md:mt-5 md:text-[30px] md:leading-[38px]">{m.name || '[Name]'}</h3>
+                <p class="mt-1 font-sans text-[15px] text-body md:mt-2 md:text-[19px]">{m.role || '[Role / title]'}</p>
+              </div>
+            </div>
+            <p class="px-1 pb-4 pt-4 font-sans text-[15px] leading-[21px] text-body md:px-1 md:pb-12 md:pt-5 md:text-[18px] md:leading-[24px]">
+              {m.bio || '[Short introduction, relevant experience and what they value about their work at Ace.]'}
+            </p>
+          </li>
+        ))}
+      </ul>
+      {SHOW_PENDING_NOTES && <p class="mt-8 font-sans text-[16px] text-[#7a5a2e]">Confirm team structure, names, roles, biographies and approved portraits before launch.</p>}
+    </div>
+  </section>
+    */}
+
+  <!-- 6. For families -->
+  <section class="container-x grid items-center gap-8 py-14 md:py-[84px] lg:grid-cols-[1.35fr_1fr] lg:gap-12">
+    <div>
+      <p class={eyebrow}>For you and your family</p>
+      <h2 class={`${h2} mt-5`}>Choosing a home is a shared decision</h2>
+      <p class={`${lede} mt-6 max-w-[560px]`}>We invite prospective residents and their families to ask questions, share preferences and learn how living at Ace could fit their needs.</p>
+      <div class="relative mt-8 h-[200px] sm:h-[320px] lg:hidden">
+        <img src="/images/about/family.jpg" alt="Senior woman holding tulips, hugged by her smiling daughter" width="1500" height="1000" loading="lazy" class="absolute inset-0 h-full w-full object-cover object-[65%_40%]" />
+        {SHOW_PHOTO_LABELS && <span class="absolute bottom-2.5 left-2.5 bg-white/95 px-2 py-0.5 font-sans text-[11px] text-body">Illustrative photography</span>}
+      </div>
+      <p class={`${eyebrow} mt-8 lg:mt-14`}>Things to talk through</p>
+      <ul class="mt-4 max-w-[540px]">
+        {talkThrough.map((q) => <li class="border-t border-line py-3.5 font-sans text-[17px] text-ink md:text-[20px]">{q}</li>)}
+      </ul>
+    </div>
+    <div class="relative hidden h-[620px] lg:block">
+      <img src="/images/about/family.jpg" alt="" width="1500" height="1000" loading="lazy" class="absolute inset-0 h-full w-full object-cover object-[68%_40%]" />
+      {SHOW_PHOTO_LABELS && <span class="absolute bottom-2.5 left-2.5 bg-white/95 px-2 py-0.5 font-sans text-[11px] text-body">Illustrative photography</span>}
+    </div>
+  </section>
+
+  <!-- 7. Tour invitation -->
+  <section class="bg-sage py-12 text-white md:py-[72px]">
+    <div class="container-x">
+      <p class="font-sans text-[13px] font-semibold uppercase tracking-[0.06em] text-white/80 md:text-[14px]">Visit Ace Senior Living</p>
+      <h2 class="mt-5 font-serif font-normal text-[32px] leading-[40px] md:text-[46px] md:leading-[56px]">Let’s get to know each other</h2>
+      <p class="mt-6 font-sans text-[17px] leading-[24px] md:text-[21px] md:leading-[30px]">Come for a visit, ask questions and explore whether Ace is right for you.</p>
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row md:mt-12 md:gap-5">
+        <a href="/locations/muskoka/#tour" class={`${btn} bg-white text-forest hover:bg-cream`}>Book a Personal Tour</a>
+        <a href="/contact/" class={`${btn} bg-forest text-white hover:bg-[#2a3d31]`}>Contact Us</a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

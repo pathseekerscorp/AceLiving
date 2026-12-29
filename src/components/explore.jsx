@@ -42,9 +42,9 @@ export function RefPhoto({ src, alt, className = '', rounded = 'rounded-xl', eag
 }
 
 // Dashed box shown where the client still owes us a photo.
-export function PendingPhoto({ label, className = '' }) {
+export function PendingPhoto({ label, className = '', rounded = 'rounded-lg' }) {
   return (
-    <div role="img" aria-label={`${label} photo coming soon`} className={`flex items-center justify-center rounded-lg border border-dashed border-pending-line bg-pending px-4 text-center font-sans text-[15px] leading-[24px] text-sage md:text-[17px] md:leading-[26px] ${className}`}>
+    <div role="img" aria-label={`${label} photo coming soon`} className={`flex items-center justify-center ${rounded} border border-dashed border-pending-line bg-pending px-4 text-center font-sans text-[15px] leading-[24px] text-sage md:text-[17px] md:leading-[26px] ${className}`}>
       <span>{label}<br />Client photo pending</span>
     </div>
   );

@@ -2,13 +2,14 @@
 import '../styles/global.css';
 import Footer from '../components/Footer.jsx';
 import FooterCompact from '../components/FooterCompact.jsx';
+import FooterSimple from '../components/FooterSimple.jsx';
 import { business } from '../data/site.js';
 
 interface Props {
   title: string;
   description: string;
-  /** 'full' (default) or 'compact' (Home in Muskoka page) */
-  footer?: 'full' | 'compact';
+  /** 'full' (default), 'compact' (Home in Muskoka), 'simple' (About Us) */
+  footer?: 'full' | 'compact' | 'simple';
 }
 const { title, description, footer = 'full' } = Astro.props;
 const fullTitle = title === business.name ? `${business.name} | Retirement Living in Port Sydney, Ontario` : `${title} | ${business.name}`;
@@ -62,6 +63,6 @@ const schema = {
     <main id="main">
       <slot />
     </main>
-    {footer === 'compact' ? <FooterCompact /> : <Footer />}
+    {footer === 'compact' ? <FooterCompact /> : footer === 'simple' ? <FooterSimple /> : <Footer />}
   </body>
 </html>
