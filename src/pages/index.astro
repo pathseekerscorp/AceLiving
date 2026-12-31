@@ -8,9 +8,9 @@ import {
 import { business, shortFaqs } from '../data/site.js';
 
 const life = [
-  { img: '/images/home-life-1.jpg', alt: 'Seniors enjoying breakfast together', title: 'A Day in the Life at Ace Senior Living', text: 'Discover the little moments, meaningful connections and everyday experiences that make life at Ace special.', href: '/life-at-ace/' },
-  { img: '/images/home-life-2.jpg', alt: 'Resident exercising with light dumbbells', title: 'Stay Active, Engaged and Connected', text: 'Explore how staying active, enjoying activities and connecting with others can make every day more fulfilling.', href: '/life-at-ace/' },
-  { img: '/images/home-life-3.jpg', alt: 'Caregiver pouring juice for a resident', title: 'Nutritious Dining for a Healthy, Happy Life', text: 'Discover the importance of balanced meals, enjoyable dining and making mealtimes a meaningful part of everyday life.', href: '/life-at-ace/#dining' },
+  { img: '/images/home-life-1.jpg', alt: 'Seniors enjoying breakfast together', tag: 'Activities', title: 'A Lifestyle Designed Around You', href: '/life-at-ace/' },
+  { img: '/images/home-life-2.jpg', alt: 'Resident exercising with light dumbbells', tag: 'Wellness', title: 'Stay Active, Engaged And Connected', href: '/life-at-ace/' },
+  { img: '/images/home-life-3.jpg', alt: 'Caregiver pouring juice for a resident', tag: 'Dining', title: 'Delicious Dining Every Day', href: '/life-at-ace/#dining' },
 ];
 
 ---
@@ -28,7 +28,7 @@ const life = [
       <div class="flex max-w-[800px] flex-col gap-[30px]">
         <p class="t-label text-[#a9c2ab]">Welcome to Ace Senior Living</p>
         <h1 class="t-hero">A Place To Feel<br />Truly At Home</h1>
-        <p class="t-body max-w-[750px]">A welcoming place where seniors can enjoy comfort, compassionate care and meaningful connections. Every day is an opportunity to feel valued, supported and at home.</p>
+        <p class="t-body max-w-[750px]">Personalized care, meaningful relationships, and quality living in Port Sydney. Live independently, with professional support when you need it.</p>
         <div class="flex flex-wrap items-center gap-[30px]">
           <a href="/contact/#tour" class="btn-sage w-[214px]">Let’s Get Started&nbsp;&nbsp;→</a>
           <div class="flex items-center gap-[30px]">
@@ -66,7 +66,7 @@ const life = [
 
   <div class="flex flex-col gap-20 lg:gap-[120px] pt-20 lg:pt-[120px]">
     <AboutIntro
-      paragraphs={['Every individual deserves to feel respected, comfortable and cared for. At Ace Senior Living, we create a welcoming environment where residents can enjoy meaningful connections, personalized support and a sense of belonging.']}
+      paragraphs={['Our vision began with a simple belief: every senior deserves a place that feels truly like home.']}
       images={['/images/home-about-1.jpg', '/images/home-about-2.jpg']}
     />
     <div class="flex flex-col gap-20 lg:gap-[120px]">
@@ -79,7 +79,7 @@ const life = [
   <div class="py-20 lg:py-[120px]"><Values /></div>
   <Pricing />
   <div class="py-20 lg:py-[120px]"><FaqWithPhoto items={shortFaqs} /></div>
-  <ScheduleVisit eyebrow="Experience the Ace Difference" button="Book a Tour" image="/images/home-cta.jpg" />
+  <ScheduleVisit image="/images/home-cta.jpg" />
 
   <!-- 11 Life at Ace teasers -->
   <section class="container-site flex flex-col gap-14 py-20 lg:py-[120px]">
@@ -92,9 +92,9 @@ const life = [
         <a href={c.href} class="group flex flex-col overflow-hidden rounded-[20px] bg-light">
           <img src={c.img} alt={c.alt} loading="lazy" class="h-[274px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
           <div class="flex flex-col gap-5 p-[30px]">
+            <p class="t-small text-muted">Ace Senior Living · {c.tag}</p>
             <h3 class="t-h4">{c.title}</h3>
-            <p class="t-small text-muted">{c.text}</p>
-            <span class="t-label group-hover:text-sage">Read More →</span>
+            <span class="t-label group-hover:text-sage">Read More</span>
           </div>
         </a>
       ))}

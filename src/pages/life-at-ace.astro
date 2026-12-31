@@ -7,8 +7,8 @@ import { faqs } from '../data/site.js';
 
 const lifestyle = ['Daily recreational activities', 'Fitness and wellness classes', 'Arts and crafts programs', 'Card and game clubs', 'Community events', 'Seasonal celebrations'];
 const amenities = [
-  { title: 'Community & Lifestyle', items: ['A welcoming environment that encourages connection and belonging', 'Opportunities to participate in daily activities', 'Social experiences that bring residents together', 'Health and wellness activities', 'Nutritious dining and everyday enjoyment', 'Private and shared living options'] },
-  { title: 'Personalized Care & Support', items: ["Individualized care plans based on each resident's needs", 'Personalized assistance and daily support', "Compassionate care that respects each resident's dignity", 'Support that encourages independence and confidence', '24/7 personalized support', 'A safe and supportive living environment'] },
+  { title: 'Community Amenities', items: ['Resident lounge', 'Landscaped gardens and walking paths', 'Outdoor patios and seating areas', 'Secure building access', 'High-speed Wi-Fi throughout the residence', 'Guest parking'] },
+  { title: 'Included Resident Services', items: ['Housekeeping and laundry service', 'Three nutritious meals and snacks twice a day', 'Building maintenance', 'Social and recreational programming', 'Emergency response systems', 'Wellness programs'] },
 ];
 ---
 <BaseLayout
@@ -35,10 +35,10 @@ const amenities = [
   <section id="dining" class="bg-cream py-[80px] lg:py-[100px]">
     <div class="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-[50px]">
       <div class="flex flex-col gap-7">
-        <SectionHeading eyebrow="Dining" lines={['Good Food, Great Company,', 'Every Day']} />
-        <p class="font-sans text-[18px] leading-[25px] text-muted">Mealtimes at Ace Senior Living are about more than just food. They’re an opportunity to connect, share conversations and enjoy the little moments that make each day special.</p>
-        <p class="font-sans text-[18px] leading-[25px] text-muted">Our dining experience brings together delicious meals, familiar favourites and a welcoming atmosphere where everyone can feel at home.</p>
-        <p class="t-label text-sage">Three freshly prepared meals daily, with snacks and refreshments throughout the day.</p>
+        <SectionHeading eyebrow="Dining" lines={['Delicious Dining', 'Every Day']} />
+        <p class="font-sans text-[18px] leading-[25px] text-muted">Great meals bring people together. Our culinary team is committed to providing fresh, nutritious, and delicious dining experiences that residents look forward to every day.</p>
+        <p class="font-sans text-[18px] leading-[25px] text-muted">Enjoy balanced menus featuring comforting favourites, seasonal dishes, and locally inspired cuisine.</p>
+        <p class="t-label text-sage">Three nutritious meals every day, with snacks twice a day and refreshments.</p>
       </div>
       <img src="/images/life-dining.jpg" alt="Residents enjoying a meal together" loading="lazy" class="h-[380px] w-full rounded-[20px] object-cover sm:h-[520px]" />
     </div>
@@ -47,8 +47,8 @@ const amenities = [
   <!-- Amenities -->
   <section class="container-site flex flex-col gap-14 py-20 lg:py-[120px]">
     <div class="flex flex-col items-center gap-5 text-center">
-      <SectionHeading align="center" eyebrow="Amenities" lines={['A Welcoming Community With', 'Care That Feels Like Home']} />
-      <p class="max-w-[1000px] font-sans text-[18px] leading-[25px] text-muted">At Ace Senior Living, residents can enjoy a comfortable living environment, personalized support and opportunities to stay active and connected. Every part of the experience is centred on care, comfort and quality of life.</p>
+      <SectionHeading align="center" eyebrow="Amenities" lines={['Everything You Need', 'To Feel At Home']} />
+      <p class="max-w-[1000px] font-sans text-[18px] leading-[25px] text-muted">Our residence has been thoughtfully designed to enhance comfort, convenience, and quality of life.</p>
     </div>
     <div class="grid gap-6 lg:grid-cols-2">
       {amenities.map((a) => (

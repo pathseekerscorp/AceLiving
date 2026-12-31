@@ -1,7 +1,7 @@
 // Page sections. Several are shared between Homepage, About and Services,
 // exactly as they repeat in the Figma file.
 import { SectionHeading, Divider, Photo, Eyebrow } from './ui.jsx';
-import { services, servicesBottomLine } from '../data/site.js';
+import { services, business } from '../data/site.js';
 
 /* ---------- Inner page banner (About, Services, Contact, Life at Ace) ---------- */
 export function PageBanner({ title, crumb }) {
@@ -59,6 +59,17 @@ export function AboutIntro({ headingAs = 'h2', paragraphs, images, statNote, hig
             ))}
           </div>
         </div>
+        <Divider />
+        <div className="flex flex-wrap items-center gap-[30px]">
+          <a href="/about/" className="btn-sage w-[170px]">Read More&nbsp;&nbsp;→</a>
+          <div className="flex items-center gap-[30px]">
+            <Photo src="/images/care-team.jpg" alt="" rounded="rounded-full" className="h-[70px] w-[70px]" />
+            <div className="flex flex-col gap-[3px]">
+              <p className="t-h5">Our Care Team</p>
+              <p className="t-small text-sage">Here For You</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -100,12 +111,13 @@ export function ServicesOverview({ variant = 'home' }) {
       <div className="container-site flex flex-col items-center gap-[60px]">
         <div className="flex flex-col items-center gap-6">
           <SectionHeading align="center" eyebrow="Services & Care" lines={['Personalized Support', 'For Every Stage']} className="max-w-[680px]" />
-          <p className="t-body max-w-[620px] text-center text-muted">Thoughtful care and everyday support designed around the individual needs of every resident.</p>
         </div>
         <div className="grid w-full gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {services.slice(0, 4).map((s) => <ServiceCard key={s.title} service={s} variant={variant} />)}
         </div>
-        <p className="w-full max-w-[720px] rounded-full bg-white p-4 text-center t-small text-ink">{servicesBottomLine}</p>
+        <p className="w-full max-w-[620px] rounded-full bg-white p-4 text-center t-small text-ink">
+          Support That Respects Your Independence,&nbsp; <a href="/services/" className="font-semibold text-sage underline underline-offset-4">View All Services</a>
+        </p>
       </div>
     </section>
   );
@@ -174,13 +186,13 @@ export function Purpose() {
 
 /* ---------- Values ---------- */
 const VALUES_DEFAULT = [
-  { t: 'Compassion & Respect', d: 'Treating every resident with kindness, dignity and understanding.' },
-  { t: 'Personalized Attention', d: 'Recognizing individual preferences and providing thoughtful support.' },
-  { t: 'Community & Quality of Life', d: 'Encouraging meaningful connections, belonging and everyday enjoyment.' },
+  { t: 'Compassion & Respect', d: 'Kindness and empathy, with respect for each person’s choices and life story.' },
+  { t: 'Excellence & Integrity', d: 'High standards of care, delivered with honesty and professionalism.' },
+  { t: 'Community & Quality of Life', d: 'Meaningful relationships nurture belonging, joy, purpose, and wellness.' },
 ];
 export function Values({
   values = VALUES_DEFAULT,
-  intro = 'Our approach to senior living is built on respect, compassion and a commitment to making every day meaningful.',
+  intro,
   images = ['/images/values-photo-1.jpg', '/images/values-photo-2.jpg'],
   padNumbers = true,
 }) {
@@ -268,9 +280,9 @@ export function FaqWithPhoto({
   items,
   image = '/images/faq-photo.jpg',
   imageAlt = 'Caregiver walking with a senior woman in a park',
-  overlay = ['Have Any Questions', 'About Care?'],
-  cta = { label: 'Contact Us', href: '/contact/' },
-  eyebrow = 'FAQ',
+  overlay = ['Have Any Question', 'To Ask?'],
+  cta = { label: 'Send Email', href: `mailto:${business.email}` },
+  eyebrow = 'FAQs',
 }) {
   return (
     <section className="container-site grid gap-12 lg:grid-cols-[516px_1fr] lg:gap-[52px]">

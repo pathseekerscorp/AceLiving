@@ -36,7 +36,7 @@ export default function Footer() {
           <div className="flex flex-col gap-6 md:w-[480px]">
             <p className="font-serif text-[20px] font-bold leading-[23px] pt-3">Ace Senior Living</p>
             <p className="t-small max-w-[400px]">
-              A warm and supportive senior living community focused on comfort, care and meaningful connections. Here, every resident is valued, respected and at home.
+              A welcoming retirement community in Port Sydney, inspired by Huntsville. Personalized support, meaningful relationships, and quality living help every resident feel at home.
             </p>
             <p className="t-small">
               {business.social.map((s, i) => (
